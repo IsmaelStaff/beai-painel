@@ -60,6 +60,19 @@
   .galeria { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 30px; }
   .galeria figure { background: var(--sup); border: 1px solid var(--borda); border-radius: 18px; overflow: hidden; }
   .galeria img { display: block; width: 100%; height: auto; }
+  /* carrossel animado: os slides passam um por vez, como no Instagram, com a legenda embaixo */
+  .galeria:has(.carro) { grid-template-columns: repeat(auto-fit, minmax(220px, 320px)); justify-content: center; align-items: start; }
+  .carro { position: relative; aspect-ratio: 4 / 5; overflow: hidden; }
+  .carro .fita { display: flex; height: 100%; transition: transform .7s cubic-bezier(.65,0,.35,1); }
+  .carro .fita img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .galeria figure:hover .carro img { transform: none; }
+  .legenda { padding: 0 16px 14px; font-size: 14px; line-height: 1.45; color: var(--texto, #e8eceb); }
+  .legenda p { margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .legenda.aberta p { display: block; }
+  .legenda button { background: none; border: 0; padding: 4px 0 0; color: var(--cinza); font: inherit; cursor: pointer; }
+  .carro .pontos { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 5px; }
+  .carro .pontos b { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.45); transition: background .3s, transform .3s; }
+  .carro .pontos b.on { background: #fff; transform: scale(1.3); }
   .galeria figcaption { padding: 12px 16px; color: var(--cinza); font-size: 15px; }
   .exemplos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
   .exemplos img { width: 100%; border-radius: 12px; display: block; }
@@ -80,6 +93,15 @@
   .breve span { padding: 16px 18px; border-radius: 16px; border: 1px dashed var(--borda); font-weight: 700; color: rgba(241,244,243,.45); }
   .breve span::before { content: "🔒 Em breve"; display: table; margin-bottom: 8px; padding: 2px 10px; border-radius: 999px; background: var(--petroleo); color: var(--turq); font-size: 12px; font-weight: 700; }
   .breve small { display: block; color: rgba(159,167,168,.55); font-weight: 400; font-size: 15px; }
+  .sub-troca { margin: 56px 0 18px; font-size: 22px; text-align: center; }
+  .sub-troca-txt { margin: -8px 0 22px; text-align: center; color: var(--cinza); font-size: 17px; }
+  .trocas { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 320px)); justify-content: center; gap: 24px; }
+  .troca { margin: 0; }
+  .troca .quadro { position: relative; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; border: 1px solid var(--borda); background: var(--superficie); }
+  .troca img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.03); transition: opacity .6s ease, transform .9s ease; }
+  .troca img.on { opacity: 1; transform: none; }
+  .troca .nome { position: absolute; right: 10px; top: 10px; padding: 6px 12px; border-radius: 999px; background: rgba(14,18,19,.82); color: var(--turq); font-size: 14px; font-weight: 700; }
+  .troca figcaption { margin-top: 10px; color: var(--cinza); font-size: 15px; text-align: center; }
   .tabela { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 30px; background: var(--sup); border: 1px solid var(--borda); border-radius: 20px; overflow: hidden; font-size: 17px; }
   .tabela th, .tabela td { padding: 16px 14px; text-align: center; border-bottom: 1px solid var(--borda); }
   .tabela th:first-child, .tabela td:first-child { text-align: left; color: var(--cinza); }
@@ -199,19 +221,34 @@
 
 <section><div class="w">
   <h2>Feito com a BEA.I</h2>
-  <p class="sub">Carrosséis completos, slide por slide, com a marca de quem usa.</p>
+  <p class="sub">Carrosséis completos, slide por slide, com a legenda pronta e a marca de quem usa.</p>
   <div class="galeria">
-    <figure><img src="previa-1-agua.jpg" alt="Carrossel de 10 slides sobre água verde na piscina" loading="lazy" /><figcaption>Minas Brasil Piscinas · Água verde: como recuperar</figcaption></figure>
-    <figure><img src="previa-3-aquecimento.jpg" alt="Carrossel de 10 slides sobre aquecimento de piscina" loading="lazy" /><figcaption>Minas Brasil Piscinas · Qual aquecimento compensa</figcaption></figure>
-    <figure><img src="previa-5-teste-do-balde.jpg" alt="Carrossel de 10 slides sobre o teste do balde" loading="lazy" /><figcaption>Minas Brasil Piscinas · Vazamento ou evaporação?</figcaption></figure>
+    <figure><div class="carro" role="img" aria-label="Carrossel de 10 slides sobre água verde na piscina"><div class="fita"><img src="carrossel/agua-01.jpg" alt="" loading="lazy" /><img src="carrossel/agua-02.jpg" alt="" loading="lazy" /><img src="carrossel/agua-03.jpg" alt="" loading="lazy" /><img src="carrossel/agua-04.jpg" alt="" loading="lazy" /><img src="carrossel/agua-05.jpg" alt="" loading="lazy" /><img src="carrossel/agua-06.jpg" alt="" loading="lazy" /><img src="carrossel/agua-07.jpg" alt="" loading="lazy" /><img src="carrossel/agua-08.jpg" alt="" loading="lazy" /><img src="carrossel/agua-09.jpg" alt="" loading="lazy" /><img src="carrossel/agua-10.jpg" alt="" loading="lazy" /></div><span class="pontos"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span></div>
+      <figcaption><b>Minas Brasil Piscinas</b> · Água verde: como recuperar</figcaption>
+      <div class="legenda"><p><b>minasbrasilpiscinas</b> Sua piscina ficou verde? Calma, dá para recuperar. 💧<br>Água verde é sinal de algas. E o primeiro passo não é jogar cloro: é acertar o pH.<br>Neste post eu mostro o passo a passo, dia a dia:<br>escovar, fazer o choque, deixar o filtro ligado, decantar e aspirar.<br>Uma dica importante: só libere o banho quando cloro e pH estiverem nos níveis normais. Água bonita não quer dizer água pronta.<br>Se a água volta a ficar verde, o problema pode estar no filtro, na casa de máquinas ou até ser um vazamento. Aqui na Minas Brasil Piscinas, no Dona Clara, em BH, eu cuido disso para casas e condomínios.<br>Salve este post para ter à mão e mande para o síndico do seu prédio. 📌<br>Peça seu orçamento pelo WhatsApp (31) 99351-5020. Mais informações em @minasbrasilpiscinas e minasbrasilpiscinas.com.br.</p><button type="button">mais</button></div></figure>
+    <figure><div class="carro" role="img" aria-label="Carrossel de 9 slides sobre aquecimento de piscina"><div class="fita"><img src="carrossel/aquecimento-01.jpg" alt="" loading="lazy" /><img src="carrossel/aquecimento-02.jpg" alt="" loading="lazy" /><img src="carrossel/aquecimento-03.jpg" alt="" loading="lazy" /><img src="carrossel/aquecimento-04.jpg" alt="" loading="lazy" /><img src="carrossel/aquecimento-05.jpg" alt="" loading="lazy" /><img src="carrossel/aquecimento-06.jpg" alt="" loading="lazy" /><img src="carrossel/aquecimento-07.jpg" alt="" loading="lazy" /><img src="carrossel/aquecimento-08.jpg" alt="" loading="lazy" /><img src="carrossel/aquecimento-09.jpg" alt="" loading="lazy" /></div><span class="pontos"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span></div>
+      <figcaption><b>Minas Brasil Piscinas</b> · Qual aquecimento compensa</figcaption>
+      <div class="legenda"><p><b>minasbrasilpiscinas</b> Água fria na piscina não precisa ser o normal no inverno. ☀️<br>Mas qual aquecimento escolher? Eu sempre digo: olhe duas contas.<br>Quanto custa para instalar. E quanto gasta todo mês.<br>O solar gasta pouco no dia a dia, mas aquece menos em dias nublados.<br>A bomba de calor funciona com sol ou com chuva.<br>O elétrico é simples de instalar, mas é o que mais gasta energia.<br>E a capa térmica ajuda qualquer um deles a segurar o calor.<br>Aqui na Minas Brasil Piscinas, no Dona Clara, em BH, eu avalio sua piscina, de casa ou de condomínio, e indico o que compensa para você.<br>Salve este post para consultar depois. 💧<br>Peça seu orçamento pelo WhatsApp (31) 99351-5020.<br>Instagram @minasbrasilpiscinas | minasbrasilpiscinas.com.br</p><button type="button">mais</button></div></figure>
+    <figure><div class="carro" role="img" aria-label="Carrossel de 9 slides sobre o teste do balde"><div class="fita"><img src="carrossel/balde-01.jpg" alt="" loading="lazy" /><img src="carrossel/balde-02.jpg" alt="" loading="lazy" /><img src="carrossel/balde-03.jpg" alt="" loading="lazy" /><img src="carrossel/balde-04.jpg" alt="" loading="lazy" /><img src="carrossel/balde-05.jpg" alt="" loading="lazy" /><img src="carrossel/balde-06.jpg" alt="" loading="lazy" /><img src="carrossel/balde-07.jpg" alt="" loading="lazy" /><img src="carrossel/balde-08.jpg" alt="" loading="lazy" /><img src="carrossel/balde-09.jpg" alt="" loading="lazy" /></div><span class="pontos"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span></div>
+      <figcaption><b>Minas Brasil Piscinas</b> · Vazamento ou evaporação?</figcaption>
+      <div class="legenda"><p><b>minasbrasilpiscinas</b> Nem toda água que some da piscina é evaporação. 💧<br>Sol e vento levam um pouco todo dia. Isso é normal.<br>Mas quando o nível cai rápido demais, pode ser vazamento.<br>Aqui eu ensino o teste do balde, passo a passo.<br>É simples, leva 24 horas e você faz em casa ou no condomínio.<br>Se a piscina baixar mais que o balde, não espere o prejuízo crescer.<br>Aqui na Minas Brasil Piscinas, no Dona Clara, eu faço a detecção e o conserto de vazamentos em casas e condomínios de BH.<br>Salve este post para fazer o teste.<br>E peça seu orçamento: chama no WhatsApp (31) 99351-5020 📲</p><button type="button">mais</button></div></figure>
   </div>
-  <div class="exemplos">
-    <img src="exemplo1.jpg" alt="Post de exemplo para cirurgia plástica" loading="lazy" />
-    <img src="exemplo2.jpg" alt="Post de exemplo, versão dourada" loading="lazy" />
-    <img src="exemplo3.jpg" alt="Post de exemplo com foto do profissional" loading="lazy" />
-    <img src="exemplo4.jpg" alt="Post de exemplo, stories" loading="lazy" />
+  <h3 class="sub-troca">Um post, 12 modelos: escolha o seu com um clique</h3>
+  <p class="sub-troca-txt">Crie o seu post do feed e o seu story de uma vez só, com a sua marca.</p>
+  <div class="trocas">
+    <figure class="troca" data-nomes="Capa de revista|Impacto|Moldura fina|Etiqueta|Faixa|Vitrine|Manchete|Cartão|Arco|Espelho|Frase|Cor da marca">
+      <div class="quadro" role="img" aria-label="Post de Túlio Cotta mudando entre 12 modelos"><img src="modelos/tulio-01.jpg" alt="" loading="lazy" class="on" /><img src="modelos/tulio-02.jpg" alt="" loading="lazy" /><img src="modelos/tulio-03.jpg" alt="" loading="lazy" /><img src="modelos/tulio-04.jpg" alt="" loading="lazy" /><img src="modelos/tulio-05.jpg" alt="" loading="lazy" /><img src="modelos/tulio-06.jpg" alt="" loading="lazy" /><img src="modelos/tulio-07.jpg" alt="" loading="lazy" /><img src="modelos/tulio-08.jpg" alt="" loading="lazy" /><img src="modelos/tulio-09.jpg" alt="" loading="lazy" /><img src="modelos/tulio-10.jpg" alt="" loading="lazy" /><img src="modelos/tulio-11.jpg" alt="" loading="lazy" /><img src="modelos/tulio-12.jpg" alt="" loading="lazy" /><span class="nome">Capa de revista</span></div>
+      <figcaption>Túlio Cotta · Laminação substitui micropigmentação?</figcaption>
+    </figure>
+    <figure class="troca" data-nomes="Capa de revista|Impacto|Moldura fina|Etiqueta|Faixa|Vitrine|Manchete|Cartão|Arco|Espelho|Frase|Cor da marca">
+      <div class="quadro" role="img" aria-label="Post de cirurgia plástica mudando entre 12 modelos"><img src="modelos/arthur-01.jpg" alt="" loading="lazy" class="on" /><img src="modelos/arthur-02.jpg" alt="" loading="lazy" /><img src="modelos/arthur-03.jpg" alt="" loading="lazy" /><img src="modelos/arthur-04.jpg" alt="" loading="lazy" /><img src="modelos/arthur-05.jpg" alt="" loading="lazy" /><img src="modelos/arthur-06.jpg" alt="" loading="lazy" /><img src="modelos/arthur-07.jpg" alt="" loading="lazy" /><img src="modelos/arthur-08.jpg" alt="" loading="lazy" /><img src="modelos/arthur-09.jpg" alt="" loading="lazy" /><img src="modelos/arthur-10.jpg" alt="" loading="lazy" /><img src="modelos/arthur-11.jpg" alt="" loading="lazy" /><img src="modelos/arthur-12.jpg" alt="" loading="lazy" /><span class="nome">Capa de revista</span></div>
+      <figcaption>Exemplo · Cirurgia plástica · Quantos ml vem depois</figcaption>
+    </figure>
+    <figure class="troca" data-nomes="Capa de revista|Impacto|Moldura fina|Etiqueta|Faixa|Vitrine|Manchete|Cartão|Arco|Espelho|Frase|Cor da marca">
+      <div class="quadro" role="img" aria-label="Post de Minas Brasil Piscinas mudando entre 12 modelos"><img src="modelos/minas-01.jpg" alt="" loading="lazy" class="on" /><img src="modelos/minas-02.jpg" alt="" loading="lazy" /><img src="modelos/minas-03.jpg" alt="" loading="lazy" /><img src="modelos/minas-04.jpg" alt="" loading="lazy" /><img src="modelos/minas-05.jpg" alt="" loading="lazy" /><img src="modelos/minas-06.jpg" alt="" loading="lazy" /><img src="modelos/minas-07.jpg" alt="" loading="lazy" /><img src="modelos/minas-08.jpg" alt="" loading="lazy" /><img src="modelos/minas-09.jpg" alt="" loading="lazy" /><img src="modelos/minas-10.jpg" alt="" loading="lazy" /><img src="modelos/minas-11.jpg" alt="" loading="lazy" /><img src="modelos/minas-12.jpg" alt="" loading="lazy" /><span class="nome">Capa de revista</span></div>
+      <figcaption>Minas Brasil Piscinas · Chuva não limpa a piscina</figcaption>
+    </figure>
   </div>
-  <span class="etiqueta">Acima: exemplos de demonstração para a área da saúde.</span>
 </div></section>
 
 <section id="depoimentos"><div class="w">
@@ -220,11 +257,11 @@
   <div class="depo">
     <blockquote class="emb">
       <span class="selo-emb">Embaixador BEA.I</span>
-      <p>"Eu perdia horas pensando no que postar e no visual de cada slide. Com a BEA.I eu escolho a ideia, ajusto o texto do meu jeito e o carrossel sai com a minha marca. Hoje eu só aprovo."</p>
+      <p>"Eu perdia horas pensando no que postar e no visual de cada post. Com a BEA.I eu escolho a ideia, ajusto o texto do meu jeito e o post sai com a minha marca. Hoje eu só aprovo."</p>
       <cite><span class="foto" data-ini="TC"><img src="foto-tulio.jpg" alt="Túlio Cotta" /></span><span><b>Túlio Cotta</b>Micropigmentação e cursos</span><img class="logo-cli" src="logo-tulio.png" alt="Túlio Cotta" /></cite>
     </blockquote>
     <blockquote>
-      <p>"A gente não tinha tempo para criar conteúdo. Agora os carrosséis saem com a nossa marca, falando de piscina do jeito que o nosso cliente entende, e a gente posta com tranquilidade."</p>
+      <p>"Minha rotina é corrida: obra, equipe, cliente ligando o dia inteiro. Criar conteúdo sempre ficava para depois. Na BEA.I eu achei um jeito de falar com o nosso cliente do jeito que eu sempre quis, sem tirar tempo do resto."</p>
       <cite><span class="foto" data-ini="MF"><img src="foto-matheus.jpg" alt="Matheus Fendler" /></span><span><b>Matheus Fendler</b>CEO da Minas Brasil Piscinas</span><img class="logo-cli" src="logo-minas.svg" alt="Minas Brasil Piscinas" /></cite>
     </blockquote>
   </div>
@@ -341,6 +378,32 @@
       el.classList.add('rv'); el.style.animationDelay = Math.min(i, 6) * 0.07 + 's'; ob.observe(el);
     });
   }
+
+  // "Um post, 12 modelos": troca o modelo a cada 1,8 s (parado para quem pede menos movimento)
+  document.querySelectorAll('.troca').forEach(function (t, k) {
+    var imgs = t.querySelectorAll('img'), nome = t.querySelector('.nome'), nomes = t.dataset.nomes.split('|'), i = 0;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    setTimeout(function () {
+      setInterval(function () {
+        imgs[i].classList.remove('on'); i = (i + 1) % imgs.length; imgs[i].classList.add('on'); nome.textContent = nomes[i];
+      }, 1800);
+    }, k * 900);
+  });
+
+  // "Feito com a BEA.I": cada carrossel passa os slides sozinho; "mais" abre a legenda inteira (parado para quem pede menos movimento)
+  document.querySelectorAll('.carro').forEach(function (c, k) {
+    var fita = c.querySelector('.fita'), pts = c.querySelectorAll('.pontos b'), n = pts.length, i = 0;
+    var leg = c.parentNode.querySelector('.legenda');
+    leg.querySelector('button').onclick = function () { var ab = leg.classList.toggle('aberta'); this.textContent = ab ? 'menos' : 'mais'; };
+    pts[0].classList.add('on');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    setTimeout(function () {
+      setInterval(function () {
+        pts[i].classList.remove('on'); i = (i + 1) % n; pts[i].classList.add('on');
+        fita.style.transform = 'translateX(' + (-100 * i) + '%)';
+      }, 2200);
+    }, k * 700);
+  });
 </script>
 </body>
 </html>
