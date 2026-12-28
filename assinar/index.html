@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BEA.I | Seus posts prontos, com a sua marca</title>
+<meta name="description" content="Carrossel, post para feed e stories com a sua marca. A IA cria, você ajusta e aprova. 7 dias de garantia." />
+<link rel="icon" href="../favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Syne:wght@800&display=swap" rel="stylesheet" />
+<style>
+  :root { --tinta:#0E1213; --sup:#1A2122; --borda:#263031; --turq:#00E0C6; --petroleo:#123F3C; --nevoa:#F1F4F3; --cinza:#9FA7A8; --tit:"Syne",system-ui,sans-serif; --txt:"DM Sans",system-ui,sans-serif; }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--tinta); color: var(--nevoa); font: 18px/1.55 var(--txt); }
+  a { color: inherit; }
+  .w { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+  h1, h2, h3 { font-family: var(--tit); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+  h2 { font-size: clamp(28px, 4.2vw, 42px); margin-bottom: 14px; }
+  .sub { color: var(--cinza); font-size: 19px; max-width: 720px; }
+  section { padding: 70px 0; }
+  .c { text-align: center; } .c .sub { margin: 0 auto; }
+  .ponto { color: var(--turq); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 16px 30px; border-radius: 999px; background: var(--turq); color: var(--tinta);
+    font: 700 18px var(--txt); text-decoration: none; transition: transform .12s, filter .12s; }
+  .btn:hover { filter: brightness(1.08); } .btn:active { transform: scale(.97); }
+  .btn.sec { background: transparent; color: var(--nevoa); border: 2px solid var(--borda); }
+
+  header { padding: 18px 0; }
+  header .w { display: flex; align-items: center; justify-content: space-between; }
+  header img { height: 30px; }
+  header a.entrar { white-space: nowrap; color: var(--cinza); text-decoration: none; font-weight: 600; font-size: 16px; }
+
+  .hero { padding: 26px 0 0; text-align: center; }
+  .hero h1 { font-size: clamp(34px, 6vw, 62px); margin: 0 auto 14px; max-width: 900px; }
+  .hero .sub { margin: 0 auto 30px; }
+  .video { position: relative; aspect-ratio: 16/9; border-radius: 22px; overflow: hidden; border: 1px solid var(--borda); background: #000; }
+  .video iframe, .video button { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video button { cursor: pointer; padding: 0; background: #000 center/cover; }
+  .video button span { position: absolute; left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; background: var(--turq);
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 14px rgba(0,224,198,.18); transition: transform .15s; }
+  .video button:hover span { transform: scale(1.08); }
+  .video button span::after { content: ""; border-left: 28px solid var(--tinta); border-top: 17px solid transparent; border-bottom: 17px solid transparent; margin-left: 7px; }
+
+  #planos { padding-top: 34px; }
+  .seta { color: var(--turq); font-weight: 700; margin-bottom: 18px; }
+  .planos { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; max-width: 820px; margin: 0 auto; }
+  .plano { background: var(--sup); border: 1px solid var(--borda); border-radius: 24px; padding: 30px 28px; text-align: left; display: flex; flex-direction: column; }
+  .plano.dest { border: 2px solid var(--turq); position: relative; }
+  .plano .selo { position: absolute; top: -14px; left: 28px; background: var(--turq); color: var(--tinta); font-size: 14px; font-weight: 700; padding: 4px 14px; border-radius: 999px; }
+  .plano h3 { font-size: 24px; margin-bottom: 6px; }
+  .preco { white-space: nowrap; font: 800 48px var(--tit); margin: 8px 0 2px; } .preco small { font: 600 18px var(--txt); color: var(--cinza); }
+  .plano ul { list-style: none; padding: 0; margin: 18px 0 24px; flex: 1; }
+  .plano li { padding: 7px 0 7px 30px; position: relative; }
+  .plano li::before { content: "✓"; position: absolute; left: 0; color: var(--turq); font-weight: 700; }
+  .plano .btn { width: 100%; }
+  .garantia-mini { margin-top: 22px; color: var(--cinza); font-size: 16px; }
+  .garantia-mini b { color: var(--nevoa); }
+
+  .galeria { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 30px; }
+  .galeria figure { background: var(--sup); border: 1px solid var(--borda); border-radius: 18px; overflow: hidden; }
+  .galeria img { display: block; width: 100%; height: auto; }
+  .galeria figcaption { padding: 12px 16px; color: var(--cinza); font-size: 15px; }
+  .exemplos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+  .exemplos img { width: 100%; border-radius: 12px; display: block; }
+  .etiqueta { display: inline-block; margin-top: 10px; font-size: 14px; color: var(--cinza); }
+
+  .passos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 30px; }
+  .passo { background: var(--sup); border: 1px solid var(--borda); border-radius: 20px; padding: 26px; }
+  .passo i { font-style: normal; display: inline-flex; width: 44px; height: 44px; border-radius: 50%; background: var(--turq); color: var(--tinta); font-weight: 800; align-items: center; justify-content: center; margin-bottom: 14px; }
+  .passo h3 { font-size: 21px; margin-bottom: 6px; } .passo p { color: var(--cinza); font-size: 17px; }
+
+  .recursos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-top: 30px; }
+  .recurso { display: flex; gap: 14px; padding: 18px 20px; border-radius: 16px; background: var(--sup); border: 1px solid var(--borda); }
+  .recurso b { display: block; margin-bottom: 2px; } .recurso span { color: var(--cinza); font-size: 16px; }
+  .recurso.dest { grid-column: 1 / -1; border: 2px solid var(--turq); background: var(--petroleo); }
+  .recurso::before { content: "✦"; color: var(--turq); font-size: 20px; line-height: 1.3; }
+
+  .breve { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); max-width: 920px; margin-left: auto; margin-right: auto; gap: 12px; margin-top: 28px; text-align: left; }
+  .breve span { padding: 16px 18px; border-radius: 16px; border: 1px dashed var(--borda); font-weight: 700; color: rgba(241,244,243,.45); }
+  .breve span::before { content: "🔒 Em breve"; display: table; margin-bottom: 8px; padding: 2px 10px; border-radius: 999px; background: var(--petroleo); color: var(--turq); font-size: 12px; font-weight: 700; }
+  .breve small { display: block; color: rgba(159,167,168,.55); font-weight: 400; font-size: 15px; }
+  .tabela { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 30px; background: var(--sup); border: 1px solid var(--borda); border-radius: 20px; overflow: hidden; font-size: 17px; }
+  .tabela th, .tabela td { padding: 16px 14px; text-align: center; border-bottom: 1px solid var(--borda); }
+  .tabela th:first-child, .tabela td:first-child { text-align: left; color: var(--cinza); }
+  .tabela tr:last-child td { border-bottom: 0; }
+  .tabela .nos { background: var(--petroleo); color: var(--nevoa); font-weight: 700; }
+  .rolar { overflow-x: auto; }
+  .tabela small { font-size: 13px; color: var(--cinza); font-weight: 400; }
+  .nota { margin-top: 12px; color: var(--cinza); font-size: 14px; }
+
+  .depo { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 30px; }
+  .depo blockquote { background: var(--sup); border: 1px solid var(--borda); border-radius: 20px; padding: 26px; font-size: 18px; }
+  .depo blockquote { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+  .depo blockquote.emb { border: 2px solid var(--turq); }
+  .selo-emb { position: absolute; top: -14px; left: 26px; background: var(--turq); color: var(--tinta); font-size: 14px; font-weight: 700; padding: 4px 14px; border-radius: 999px; }
+  .depo cite { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-style: normal; color: var(--cinza); font-size: 15px; }
+  .depo cite > span:not(.foto) { flex: 1 1 190px; }
+  .depo cite b { display: block; color: var(--nevoa); font-size: 17px; }
+  .foto { flex: none; width: 60px; height: 60px; border-radius: 50%; overflow: hidden; background: var(--petroleo); display: flex; align-items: center; justify-content: center; }
+  .foto:empty::before { content: attr(data-ini); color: var(--turq); font-weight: 800; }
+  .foto img { width: 100%; height: 100%; object-fit: cover; }
+  /* logo de cliente sempre branco (pedido do dono): o filtro deixa branco qualquer logo novo com fundo transparente */
+  .logo-cli { margin-left: auto; height: 38px; width: auto; filter: brightness(0) invert(1); opacity: .9; }
+
+  .garantia { background: var(--petroleo); border-radius: 28px; padding: 46px 30px; text-align: center; }
+  .garantia .num { white-space: nowrap; font: 800 clamp(56px, 14vw, 82px)/1 var(--tit); color: var(--turq); }
+  .garantia h2 { margin-top: 6px; }
+
+  details { background: var(--sup); border: 1px solid var(--borda); border-radius: 16px; padding: 18px 22px; margin-top: 12px; }
+  summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  summary::after { content: "+"; color: var(--turq); font-size: 24px; line-height: 1; transition: transform .15s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--cinza); margin-top: 10px; }
+
+  footer { padding: 40px 0 110px; color: var(--cinza); font-size: 15px; text-align: center; border-top: 1px solid var(--borda); }
+  footer a { margin: 0 8px; }
+
+  .wpp { position: fixed; right: 20px; bottom: 20px; z-index: 10; display: flex; align-items: center; gap: 10px; padding: 12px 18px 12px 14px; border-radius: 999px; background: #25D366; color: #fff; font-weight: 700; font-size: 16px; text-decoration: none; transition: transform .2s; }
+  .wpp:hover { transform: translateY(-3px); }
+  @media (max-width: 720px) { .wpp { bottom: 84px; right: 14px; padding: 13px; } .wpp span { display: none; } }
+  .fixo { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 9; display: none; }
+  .fixo .btn { width: 100%; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+  @media (max-width: 720px) {
+    body { font-size: 17px; } section { padding: 54px 0; }
+    .exemplos { grid-template-columns: repeat(2, 1fr); }
+    .fixo.ver { display: block; }
+    .preco { font-size: 42px; }
+    header img { height: 24px; } header a.entrar { font-size: 14px; }
+    .tabela { font-size: 14px; } .tabela th, .tabela td { padding: 12px 6px; }
+    .tabela th:first-child, .tabela td:first-child { width: 28%; }
+  }
+
+  /* animações: entram ao rolar a página; quem pede menos movimento no aparelho não vê nenhuma */
+  .rv { opacity: 0; }
+  .rv.on { opacity: 1; animation: entra .75s cubic-bezier(.2,.7,.2,1) backwards; }
+  @keyframes entra { from { opacity: 0; transform: translateY(28px); } }
+  .hero h1 span.p { display: inline-block; opacity: 0; transform: translateY(.5em); animation: sobe .8s cubic-bezier(.2,.7,.2,1) forwards; }
+  @keyframes sobe { to { opacity: 1; transform: none; } }
+  .hero .sub, .hero .video { opacity: 0; animation: sobe .9s cubic-bezier(.2,.7,.2,1) forwards; }
+  .hero .sub { animation-delay: .7s; transform: translateY(16px); } .hero .video { animation-delay: .9s; transform: translateY(24px) scale(.98); }
+  .video button span { animation: pulso 2.2s ease-out infinite; }
+  @keyframes pulso { 0% { box-shadow: 0 0 0 0 rgba(0,224,198,.45); } 100% { box-shadow: 0 0 0 26px rgba(0,224,198,0); } }
+  .seta { animation: quica 1.6s ease-in-out infinite; }
+  @keyframes quica { 50% { transform: translateY(6px); } }
+  .plano, .passo, .recurso, .depo blockquote, .galeria figure { transition: transform .25s ease, border-color .25s ease; }
+  .plano:hover, .passo:hover, .recurso:hover, .depo blockquote:hover, .galeria figure:hover { transform: translateY(-6px); border-color: var(--turq); }
+  .galeria img { transition: transform .5s ease; } .galeria figure:hover img { transform: scale(1.04); }
+  .ponto { background: linear-gradient(90deg, var(--turq) 0 0) no-repeat 0 92% / 0 .09em; animation: risca .8s .9s ease forwards; }
+  @keyframes risca { to { background-size: 100% .09em; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rv, .hero .sub, .hero .video, .hero h1 span.p { opacity: 1 !important; transform: none !important; } }
+</style>
+</head>
+<body>
+<header><div class="w">
+  <img src="logo.svg" alt="BEA.I" />
+  <a class="entrar" href="../">Já sou cliente: entrar</a>
+</div></header>
+
+<section class="hero"><div class="w">
+  <h1><span class="p" style="animation-delay:0.00s">Seus</span> <span class="p" style="animation-delay:0.08s">posts</span> <span class="p" style="animation-delay:0.16s"><span class="ponto">prontos</span>,</span> <span class="p" style="animation-delay:0.24s">com</span> <span class="p" style="animation-delay:0.32s">a</span> <span class="p" style="animation-delay:0.40s">sua</span> <span class="p" style="animation-delay:0.48s">marca.</span></h1>
+  <p class="sub">Carrossel, post para feed e stories. A IA cria, você ajusta em português e só aprova. Sem agência e sem perder horas.</p>
+  <div class="video">
+    <button id="tocar" type="button" aria-label="Assistir ao vídeo" style="background-image:url('capa-video.jpg')"><span></span></button>
+  </div>
+</div></section>
+
+<section id="planos" class="c"><div class="w">
+  <p class="seta">↓ Escolha o seu plano</p>
+  <div class="planos">
+    <div class="plano">
+      <h3>Essencial</h3>
+      <div class="preco">R$ 197<small>/mês</small></div>
+      <ul>
+        <li><b>30 créditos</b> por mês</li>
+        <li>Cada carrossel ou post pronto usa 1 crédito</li>
+        <li>Ideias prontas da sua área, sem gastar crédito</li>
+        <li>Feed e stories com o seu logo e os seus dados</li>
+        <li>No computador ou no celular</li>
+      </ul>
+      <a class="btn" href="https://buy.stripe.com/dRm00jctDgRC0TV0TD5kk00">Assinar o Essencial</a>
+    </div>
+    <div class="plano dest">
+      <span class="selo">Melhor custo por crédito</span>
+      <h3>Pro</h3>
+      <div class="preco">R$ 299<small>/mês</small></div>
+      <ul>
+        <li><b>60 créditos</b> por mês</li>
+        <li>Cada carrossel ou post pronto usa 1 crédito</li>
+        <li>Ideias prontas da sua área, sem gastar crédito</li>
+        <li>Feed e stories com o seu logo e os seus dados</li>
+        <li>No computador ou no celular</li>
+      </ul>
+      <a class="btn" href="https://buy.stripe.com/dRm9AT51b6cYbyz8m55kk01">Assinar o Pro</a>
+    </div>
+  </div>
+  <p class="garantia-mini"><b>7 dias de garantia:</b> não gostou, devolvemos 100% do seu dinheiro. Pagamento seguro pelo Stripe.</p>
+</div></section>
+
+<section><div class="w">
+  <h2>Feito com a BEA.I</h2>
+  <p class="sub">Carrosséis completos, slide por slide, com a marca de quem usa.</p>
+  <div class="galeria">
+    <figure><img src="previa-1-agua.jpg" alt="Carrossel de 10 slides sobre água verde na piscina" loading="lazy" /><figcaption>Minas Brasil Piscinas · Água verde: como recuperar</figcaption></figure>
+    <figure><img src="previa-3-aquecimento.jpg" alt="Carrossel de 10 slides sobre aquecimento de piscina" loading="lazy" /><figcaption>Minas Brasil Piscinas · Qual aquecimento compensa</figcaption></figure>
+    <figure><img src="previa-5-teste-do-balde.jpg" alt="Carrossel de 10 slides sobre o teste do balde" loading="lazy" /><figcaption>Minas Brasil Piscinas · Vazamento ou evaporação?</figcaption></figure>
+  </div>
+  <div class="exemplos">
+    <img src="exemplo1.jpg" alt="Post de exemplo para cirurgia plástica" loading="lazy" />
+    <img src="exemplo2.jpg" alt="Post de exemplo, versão dourada" loading="lazy" />
+    <img src="exemplo3.jpg" alt="Post de exemplo com foto do profissional" loading="lazy" />
+    <img src="exemplo4.jpg" alt="Post de exemplo, stories" loading="lazy" />
+  </div>
+  <span class="etiqueta">Acima: exemplos de demonstração para a área da saúde.</span>
+</div></section>
+
+<section id="depoimentos"><div class="w">
+  <h2>Quem usa, recomenda</h2>
+  <p class="sub">Eles testaram a BEA.I desde o começo e ajudaram a construir a ferramenta.</p>
+  <div class="depo">
+    <blockquote class="emb">
+      <span class="selo-emb">Embaixador BEA.I</span>
+      <p>"Eu perdia horas pensando no que postar e no visual de cada slide. Com a BEA.I eu escolho a ideia, ajusto o texto do meu jeito e o carrossel sai com a minha marca. Hoje eu só aprovo."</p>
+      <cite><span class="foto" data-ini="TC"><img src="foto-tulio.jpg" alt="Túlio Cotta" /></span><span><b>Túlio Cotta</b>Micropigmentação e cursos</span><img class="logo-cli" src="logo-tulio.png" alt="Túlio Cotta" /></cite>
+    </blockquote>
+    <blockquote>
+      <p>"A gente não tinha tempo para criar conteúdo. Agora os carrosséis saem com a nossa marca, falando de piscina do jeito que o nosso cliente entende, e a gente posta com tranquilidade."</p>
+      <cite><span class="foto" data-ini="MF"><img src="foto-matheus.jpg" alt="Matheus Fendler" /></span><span><b>Matheus Fendler</b>CEO da Minas Brasil Piscinas</span><img class="logo-cli" src="logo-minas.svg" alt="Minas Brasil Piscinas" /></cite>
+    </blockquote>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <h2>Como funciona</h2>
+  <div class="passos">
+    <div class="passo"><i>1</i><h3>Ensine a sua marca</h3><p>Uma vez só: logo, cores, fontes e fotos. Tem manual da marca? Envie o PDF e a IA já sugere tudo.</p></div>
+    <div class="passo"><i>2</i><h3>Escolha a ideia</h3><p>Temas prontos da sua área, um tema seu ou um post que você viu e gostou.</p></div>
+    <div class="passo"><i>3</i><h3>Ajuste e aprove</h3><p>A IA escreve o roteiro. Peça mudanças em português, troque fotos e modelo. Aprovou? Agende e ele sai direto no seu Instagram.</p></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <h2>Tudo o que vem junto</h2>
+  <div class="recursos">
+    <div class="recurso dest"><div><b>Radar de novidades da sua área</b><span>Todo dia ele procura o que é novo e relevante no seu ramo e vira ideia de post para você. Também acompanha os sites e perfis que você segue. Não gasta crédito.</span></div></div>
+    <div class="recurso dest"><div><b>Posta direto no seu Instagram</b><span>Conecte a sua conta com o login da Meta, escolha o dia e a hora, e o post sai sozinho. Sem baixar arquivo e sem passar pelo celular.</span></div></div>
+    <div class="recurso"><div><b>Edite cada slide</b><span>Clique no slide e mude o texto, a foto e a posição ali mesmo, no computador ou no celular.</span></div></div>
+    <div class="recurso"><div><b>Ideias prontas da sua área</b><span>Temas prontos para o seu ramo, sem gastar crédito.</span></div></div>
+    <div class="recurso"><div><b>Antes e depois</b><span>Envie a foto do antes e a do depois e receba 4 posts prontos, incluindo um vídeo para Reels.</span></div></div>
+    <div class="recurso"><div><b>Copie essa ideia</b><span>Viu um post que gostou? Cole o link e a IA cria um carrossel novo, com a sua marca, inspirado nele.</span></div></div>
+    <div class="recurso"><div><b>Manual da marca em PDF</b><span>A IA lê e sugere cores, fontes e o seu tom de voz.</span></div></div>
+    <div class="recurso"><div><b>Banco de fotos grátis</b><span>Descreva a foto e escolha, sem sair da tela.</span></div></div>
+    <div class="recurso"><div><b>Suas fotos de verdade</b><span>Use fotos do seu espaço, do seu trabalho e da equipe.</span></div></div>
+    <div class="recurso"><div><b>Foto criada com IA</b><span>Clique no slide e peça a foto do seu jeito.</span></div></div>
+    <div class="recurso"><div><b>Feed e stories de uma vez</b><span>Uma ideia vira os dois formatos, com o seu logo.</span></div></div>
+    <div class="recurso"><div><b>Final do seu jeito</b><span>WhatsApp, link da bio ou site no último slide.</span></div></div>
+    <div class="recurso"><div><b>Legenda pronta</b><span>O texto do post já vem escrito, é só copiar.</span></div></div>
+    <div class="recurso"><div><b>Área da saúde</b><span>Nome, registro e especialidade entram sozinhos em todo post.</span></div></div>
+  </div>
+</div></section>
+
+<section class="c"><div class="w">
+  <h2>Chegando em breve</h2>
+  <p class="sub">Novas ferramentas que já estão sendo montadas dentro da BEA.I.</p>
+  <div class="breve">
+    <span>Secretária de IA<small>Responde e agenda clientes</small></span>
+    <span>Copy viral<small>Textos que fazem parar a rolagem</small></span>
+    <span>Tráfego pago<small>Anúncios para lotar a agenda</small></span>
+    <span>Roteiro de Reels<small>Cena por cena, pronto para gravar</small></span>
+    <span>Datas comemorativas<small>Posts prontos para cada data</small></span>
+    <span>Depoimentos<small>Elogio de cliente vira post</small></span>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <h2>Compare</h2>
+  <div class="rolar"><table class="tabela">
+    <tr><th></th><th>Agência</th><th>Fazer sozinho</th><th class="nos">BEA.I</th></tr>
+    <tr><td>Custo por mês<br><small>cerca de 1 post por dia</small></td><td>R$ 2.500 a R$ 5.000*</td><td>Horas do seu tempo</td><td class="nos">R$ 197 ou R$ 299</td></tr>
+    <tr><td>Tempo para ficar pronto</td><td>Dias</td><td>Horas</td><td class="nos">Em instantes</td></tr>
+    <tr><td>Com a sua marca</td><td>✓</td><td>Depende</td><td class="nos">✓</td></tr>
+    <tr><td>Você no controle</td><td>Pedir e esperar</td><td>✓</td><td class="nos">✓ Aprova slide a slide</td></tr>
+    <tr><td>Conhece o seu nicho a fundo</td><td>Atende vários ramos e nem sempre aprofunda</td><td>✓</td><td class="nos">✓ Ideias e Radar do seu ramo, todo dia</td></tr>
+    <tr><td>Precisa saber design</td><td>Não</td><td>Sim</td><td class="nos">Não</td></tr>
+  </table></div>
+  <p class="nota">* Média de mercado no Brasil para gestão de Instagram com cerca de 30 posts por mês e legenda (pesquisa de dezembro de 2026). O valor varia por cidade e agência.</p>
+</div></section>
+
+<section><div class="w">
+  <div class="garantia">
+    <div class="num">7 dias</div>
+    <h2>de garantia</h2>
+    <p class="sub" style="margin:0 auto 24px">Assine, crie com a sua marca e, se não gostar, devolvemos 100% do seu dinheiro. Garantia válida na primeira compra.</p>
+    <a class="btn" href="#planos">Escolher o meu plano</a>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <h2>Perguntas frequentes</h2>
+  <details><summary>Preciso saber design ou mexer com programas?</summary><p>Não. Você escolhe a ideia, ajusta o texto em português e aprova. O visual sai com a sua marca.</p></details>
+  <details><summary>Funciona no celular?</summary><p>Sim. A BEA.I funciona direto no navegador, no computador ou no celular. Não precisa instalar nada.</p></details>
+  <details><summary>Como funcionam os créditos?</summary><p>Cada carrossel ou post pronto usa 1 crédito. Escolher uma ideia pronta da sua área não gasta crédito. Alguns extras, como foto criada com IA, usam créditos a mais e sempre aparecem antes no botão.</p></details>
+  <details><summary>Ela posta no meu Instagram?</summary><p>Sim. Você conecta a sua conta do Instagram pelo login da Meta, agenda o dia e a hora, e o post é publicado sozinho. Se preferir, também pode baixar e postar do seu jeito.</p></details>
+  <details><summary>Posso usar as minhas próprias fotos?</summary><p>Pode. Envie fotos do seu espaço, do seu trabalho e da equipe, ou use o banco de fotos grátis.</p></details>
+  <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia: se não gostar, devolvemos 100% do seu dinheiro. Vale na primeira compra.</p></details>
+  <details><summary>O que acontece depois que eu assino?</summary><p>Em alguns minutos você recebe no seu e-mail o convite para entrar na BEA.I e já pode criar.</p></details>
+  <details><summary>Tem fidelidade?</summary><p>Não. A assinatura é mensal e você cancela quando quiser. O acesso continua até o fim do período já pago.</p></details>
+  <p class="c" style="margin-top:24px;color:var(--cinza)">Ficou alguma dúvida? <a href="https://wa.me/5531983991918?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20BEA.I%20e%20quero%20saber%20mais." target="_blank" rel="noopener" style="color:var(--turq);font-weight:700">Fale com a gente no WhatsApp</a></p>
+  <p class="c" style="margin-top:34px"><a class="btn" href="#planos">Quero os meus posts prontos</a></p>
+</div></section>
+
+<footer><div class="w">
+  <p>BEA.I · CNPJ 57.816.650/0001-27</p>
+  <p style="margin-top:8px"><a href="../privacidade.html">Privacidade</a><a href="../termos.html">Termos de uso</a><a href="../">Entrar</a><a href="https://wa.me/5531983991918?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20BEA.I%20e%20quero%20saber%20mais." target="_blank" rel="noopener">WhatsApp</a></p>
+</div></footer>
+
+<a class="wpp" href="https://wa.me/5531983991918?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20BEA.I%20e%20quero%20saber%20mais." target="_blank" rel="noopener" aria-label="Falar com a BEA.I no WhatsApp"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span>Dúvidas? Fale no WhatsApp</span></a>
+
+<div class="fixo" id="fixo"><a class="btn" href="#planos">Escolher o meu plano</a></div>
+
+<script>
+  // o vídeo do YouTube só carrega quando a pessoa clica: a página abre rápido no celular
+  document.getElementById('tocar').addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/QLlcUEU35QQ?autoplay=1&rel=0&modestbranding=1';
+    f.title = 'Vídeo da BEA.I';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    this.replaceWith(f);
+  });
+  // botão fixo no celular aparece depois que os planos saem da tela
+  var fixo = document.getElementById('fixo'), planos = document.getElementById('planos');
+  new IntersectionObserver(function (e) { fixo.classList.toggle('ver', !e[0].isIntersecting && e[0].boundingClientRect.top < 0); }).observe(planos);
+
+  // revela blocos ao rolar, um pouco depois do outro dentro do mesmo grupo
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    var alvos = document.querySelectorAll('section:not(.hero) h2, section:not(.hero) .sub, .plano, .garantia-mini, .galeria figure, .exemplos img, .passo, .recurso, .breve span, .depo blockquote, .rolar, .nota, .garantia, details');
+    var ob = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); ob.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    alvos.forEach(function (el) {
+      var i = Array.prototype.indexOf.call(el.parentNode.children, el);
+      el.classList.add('rv'); el.style.animationDelay = Math.min(i, 6) * 0.07 + 's'; ob.observe(el);
+    });
+  }
+</script>
+</body>
+</html>
