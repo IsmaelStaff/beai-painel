@@ -29,6 +29,9 @@
   header { padding: 18px 0; }
   header .w { display: flex; align-items: center; justify-content: space-between; }
   header img { height: 30px; }
+  header .topo-links { display: flex; align-items: center; gap: 18px; }
+  header .topo-cupom { font-weight: 700; font-size: 16px; white-space: nowrap; padding: 8px 16px; border: 2px solid var(--turq); border-radius: 999px; text-decoration: none; }
+  header .topo-cupom:hover { background: rgba(0,224,198,.12); }
   header a.entrar { white-space: nowrap; color: var(--cinza); text-decoration: none; font-weight: 600; font-size: 16px; }
 
   .hero { padding: 26px 0 0; text-align: center; }
@@ -49,6 +52,9 @@
   .plano.dest { border: 2px solid var(--turq); position: relative; }
   .plano .selo { position: absolute; top: -14px; left: 28px; background: var(--turq); color: var(--tinta); font-size: 14px; font-weight: 700; padding: 4px 14px; border-radius: 999px; }
   .plano h3 { font-size: 24px; margin-bottom: 6px; }
+  .antes { margin: 10px 0 0; display: flex; align-items: center; justify-content: flex-start; gap: 10px; flex-wrap: wrap; }
+  .antes s { color: #FF5A5F; text-decoration-color: #FF5A5F; text-decoration-thickness: 2px; font: 700 22px var(--txt); }
+  .antes span { background: rgba(255,90,95,.14); color: #FF8A8D; border-radius: 999px; padding: 3px 10px; font-size: 13px; font-weight: 700; }
   .preco { white-space: nowrap; font: 800 48px var(--tit); margin: 8px 0 2px; } .preco small { font: 600 18px var(--txt); color: var(--cinza); }
   .plano ul { list-style: none; padding: 0; margin: 18px 0 24px; flex: 1; }
   .plano li { padding: 7px 0 7px 30px; position: relative; }
@@ -77,6 +83,9 @@
   .garantia-mini b { color: var(--nevoa); }
   .link-cupom { background: none; border: 0; padding: 0 0 0 6px; font: inherit; color: var(--turq); text-decoration: underline; cursor: pointer; }
   #cupom { max-width: 460px; }
+  .cupom-caixa { margin: 22px auto 0; max-width: 560px; display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap;
+    padding: 18px 22px; border: 2px dashed var(--turq); border-radius: 20px; background: rgba(0,224,198,.07); }
+  .cupom-caixa span { font: 800 20px var(--tit); color: var(--nevoa); }
   #cupom .btn[disabled] { opacity: .6; cursor: wait; }
 
   .galeria { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 30px; }
@@ -170,7 +179,7 @@
     .exemplos { grid-template-columns: repeat(2, 1fr); }
     .fixo.ver { display: block; }
     .preco { font-size: 42px; }
-    header img { height: 24px; } header a.entrar { font-size: 14px; }
+    header img { height: 24px; } header a.entrar, header .topo-cupom { font-size: 14px; } header .topo-links { gap: 16px; width: 100%; justify-content: center; } header .w { flex-wrap: wrap; justify-content: center; row-gap: 12px; }
     .tabela { font-size: 14px; } .tabela th, .tabela td { padding: 12px 6px; }
     .tabela th:first-child, .tabela td:first-child { width: 28%; }
   }
@@ -198,7 +207,7 @@
 <body>
 <header><div class="w">
   <img src="logo.svg" alt="BEA.I" />
-  <a class="entrar" href="../">Já sou cliente: entrar</a>
+  <span class="topo-links"><button type="button" class="link-cupom topo-cupom">Tenho um cupom</button><a class="entrar" href="../">Já assinei: entrar</a></span>
 </div></header>
 
 <section class="hero"><div class="w">
@@ -214,6 +223,7 @@
   <div class="planos">
     <div class="plano">
       <h3>Essencial</h3>
+      <p class="antes"><s>R$ 297</s><span>Preço de lançamento</span></p>
       <div class="preco">R$ 197<small>/mês</small></div>
       <ul>
         <li><b>30 créditos</b> por mês</li>
@@ -227,6 +237,7 @@
     <div class="plano dest">
       <span class="selo">Melhor custo por crédito</span>
       <h3>Pro</h3>
+      <p class="antes"><s>R$ 399</s><span>Preço de lançamento</span></p>
       <div class="preco">R$ 299<small>/mês</small></div>
       <ul>
         <li><b>60 créditos</b> por mês</li>
@@ -238,7 +249,8 @@
       <a class="btn" href="https://buy.stripe.com/dRm9AT51b6cYbyz8m55kk01">Assinar o Pro</a>
     </div>
   </div>
-  <p class="garantia-mini"><b>7 dias de garantia:</b> não gostou, devolvemos 100% do seu dinheiro. Pagamento seguro pelo Stripe. <button type="button" class="link-cupom" id="abre-cupom">Tenho um cupom</button></p>
+  <p class="garantia-mini"><b>7 dias de garantia:</b> não gostou, devolvemos 100% do seu dinheiro. Pagamento seguro pelo Stripe.</p>
+  <div class="cupom-caixa"><span>Ganhou um cupom?</span><button type="button" class="btn" id="abre-cupom">Usar meu cupom</button></div>
   <div class="plano sob">
     <span class="selo">Com mentoria</span>
     <div>
@@ -494,7 +506,9 @@
     var d = document.getElementById('cupom'), f = document.getElementById('cupom-form');
     if (!d || !d.showModal) return;
     var aviso = f.querySelector('.pers-aviso'), bt = f.querySelector('.btn');
-    document.getElementById('abre-cupom').onclick = function () { d.showModal(); f.cupom.focus(); };
+    var abrir = function () { d.showModal(); f.cupom.focus(); };
+    [].forEach.call(document.querySelectorAll('#abre-cupom, .topo-cupom'), function (b) { b.onclick = abrir; });
+    if (/[?&]cupom=abrir/.test(location.search)) abrir();
     [].forEach.call(d.querySelectorAll('.pers-fecha'), function (b) { b.onclick = function () { d.close(); }; });
     d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
     if (/[?&]cupom=ok/.test(location.search)) { f.hidden = true; document.getElementById('cupom-ok').hidden = false; d.showModal(); }
